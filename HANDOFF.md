@@ -75,6 +75,21 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 
 Finish remaining Day 1 work with the learner: run the app locally/view it, review the product assumptions/name, capture actual hours and experience, and do the requested end-of-day learning walkthrough. Do not create a BUILD_LOG entry until actual hours/experience details are known; keep notes truthful.
 
+### Day 2 progress (2026-12-17)
+
+- Added the typed workload model and an MVP working model list in `src/lib/workload.ts`.
+- Added `/calculator` with multi-line manual input for provider/model, request volume, tokens, task, quality requirement, repeated-prefix share, and batch-eligible share.
+- Workload drafts are saved to local storage under a versioned key and validated before restore. Invalid saved data is cleared with a status message.
+- Linked the landing page CTA to `/calculator` and added responsive form styles.
+- `npm.cmd run lint` and `npm.cmd run build` passed after replacing internal `<a>` navigation with Next.js `Link`.
+- Live HTTP verification was inconclusive because a development process already occupying port 3002 stopped responding during route compilation; stop stale Next.js processes and restart on a free port before browser review.
+- Model names in the input catalog are placeholders pending complete official model/pricing verification; don't treat them as recommendations or cost-engine data. Official model docs were consulted for initial naming only.
+- Next: restart cleanly, manually verify add/edit/remove and reload persistence in browser, then walkthrough the code at today's end. Do not claim browser-storage interaction was verified until done.
+- Follow-up chunk: added validation for non-empty workloads, positive integer token/request counts, bounded percentages, and a 20-line maximum. Saved model IDs must belong to the selected provider's working list.
+- Added `/calculator/review`, which restores the browser draft and displays all workload assumptions for review before any calculation. The estimate action stays visibly disabled until the sourced cost engine exists. Added a recovery state when there is no valid draft.
+- Validation errors are shown in an announced summary, and the form enforces the 20-workload cap. `npm.cmd run lint` and `npm.cmd run build` pass with `/calculator/review` included.
+- Remaining Day 2 work: restart dev server cleanly and verify form interactions/reload persistence manually, then end-of-day teaching recap and truthful work-log entry after learner supplies hours/work details.
+
 ## Local commands
 
 - Install: `npm.cmd install`

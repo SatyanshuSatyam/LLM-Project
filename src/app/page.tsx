@@ -17,7 +17,7 @@ export default function Home() {
           <p className="eyebrow"><span className="status-dot" /> A clearer view of your AI spend</p>
           <h1>Make every<br />model call <span>count.</span></h1>
           <p className="hero-description">Find out what your AI workload costs today, and where you can save without guessing.</p>
-          <a className="primary-button" href="#how-it-works">Explore your workload <span aria-hidden="true">→</span></a>
+          <a className="primary-button" href="/calculator">Explore your workload <span aria-hidden="true">→</span></a>
           <p className="privacy-note"><span aria-hidden="true">✳</span> Free to use · No account needed</p>
         </div>
 
