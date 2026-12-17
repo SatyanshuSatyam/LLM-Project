@@ -29,14 +29,14 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 
 ## Six-day plan (3-4 substantial chunks per day)
 
-### Day 1 — Foundation (in progress)
+### Day 1 — Foundation (code complete; learner walkthrough and actual-hours log pending)
 
 1. Choose stack/product direction and scope assumptions (Next.js + TypeScript selected; name remains working name).
 2. Create and polish initial landing page (done).
 3. Verify local toolchain, lint, and production build; fix ESLint generated-file scope (done).
 4. End-of-day walkthrough, questions, record actual work log, commit, and revise plan (pending).
 
-### Day 2 — Workload input and product flow
+### Day 2 — Workload input and product flow (code complete; learner walkthrough and actual-hours log pending)
 
 1. Define typed workload/provider/model/task data and validation.
 2. Build multi-line manual workload form and accessible controls.
@@ -88,7 +88,9 @@ Finish remaining Day 1 work with the learner: run the app locally/view it, revie
 - Follow-up chunk: added validation for non-empty workloads, positive integer token/request counts, bounded percentages, and a 20-line maximum. Saved model IDs must belong to the selected provider's working list.
 - Added `/calculator/review`, which restores the browser draft and displays all workload assumptions for review before any calculation. The estimate action stays visibly disabled until the sourced cost engine exists. Added a recovery state when there is no valid draft.
 - Validation errors are shown in an announced summary, and the form enforces the 20-workload cap. `npm.cmd run lint` and `npm.cmd run build` pass with `/calculator/review` included.
-- Remaining Day 2 work: restart dev server cleanly and verify form interactions/reload persistence manually, then end-of-day teaching recap and truthful work-log entry after learner supplies hours/work details.
+- Started a fresh server on port 3003 and confirmed HTTP 200 responses for `/`, `/calculator`, and `/calculator/review`. Server-rendered content and page title are present.
+- Browser interaction checks (add/edit/remove, validation by clicking review, local-storage survival after an actual reload) remain unverified because no browser automation/GUI tool is available in this session. Learner should manually verify in `http://localhost:3003/calculator`.
+- Day 2 coding plan is complete. End-of-day teaching recap delivered in conversation. Do not create a BUILD_LOG entry until learner reports actual hours and what they personally did; no browser interaction is claimed as verified.
 
 ## Local commands
 
