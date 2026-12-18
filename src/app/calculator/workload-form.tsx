@@ -136,7 +136,7 @@ export default function WorkloadForm() {
         )}
         {validationErrors.length > 0 && <div className="validation-summary" role="alert"><strong>Check these details before continuing:</strong><ul>{validationErrors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
         <div className="form-footer"><p role="status"><span className="save-dot" />{saveMessage}</p><button className="primary-button" type="button" disabled={!loaded || lines.length === 0} onClick={reviewWorkload}>Review workload <span aria-hidden="true">→</span></button></div>
-        <p className="catalog-note">Model choices are an early working catalog. Pricing and recommendations are not calculated on this screen.</p>
+        <p className="catalog-note">Model choices reflect publicly priced API models checked 2026-12-18. Estimates include source links and assumptions.</p>
       </section>
       <footer><Link className="brand footer-brand" href="/"><span className="brand-mark">m</span>meterwise</Link><span>Your draft stays in this browser.</span></footer>
     </main>

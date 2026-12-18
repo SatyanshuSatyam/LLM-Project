@@ -55,9 +55,23 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 - Pricing/model sources checked against official provider documentation on 2026-12-18. No prices have been added to the application yet.
 - The existing workload form catalog is stale: OpenAI's official pricing page now flags GPT-4.1 family rows as deprecated; Groq lists Llama 3.1/3.3 as Enterprise/Contact Sales, while its published token prices cover GPT-OSS 120B and 20B; DeepSeek's first-party token pricing page lists two API model families (V4.1 Flash and V4 Pro), and prices vary by peak/off-peak time.
 - Mistral's official public table lists price data for Mistral Large 4, Small 4, Ministral 3 3B and other small models. Anthropic's model prices include prompt-length-sensitive Haiku 5.5 pricing. Google's current pricing includes Gemini 4 Carbon/Neon/Hydrogen and scheduled 2027 price/cache changes; dated Gemini 3.8 Flash introductory rates expire 2026-12-31.
-- User has been asked to choose whether DeepSeek's baseline should use conservative peak prices or an estimated blended peak/off-peak rate, and how to represent providers with fewer than three publicly priced current models. Keep dependent catalog/model-tier implementation pending those choices; do not invent missing tiers or silently use unsupported prices.
-- Recommended approach: calculate from dated standard/list rates, apply only separately documented levers; use DeepSeek peak prices as a conservative baseline absent request timing; show only publicly priced model options and document provider catalog gaps where official current catalogs have fewer than three.
+- User chose an estimated blended DeepSeek price. Use an explicitly labeled 50/50 arithmetic average of peak and off-peak published rates (25% below peak), not a claim about their actual traffic mix. Keep this rate choice distinct from batch discounts.
+- Catalog default: only show currently supported models with public API prices; document provider catalog gaps rather than inventing prices or quality tiers.
+- Price basis: dated public list rates, with only separately documented cache and batch levers. The form's repeated-prefix percentage does not tell us cache hit/rewrite frequency; make this limitation and any provisional assumption visible in estimates.
 - Sources consulted: OpenAI pricing (https://developers.openai.com/api/docs/pricing), Anthropic pricing (https://platform.claude.com/docs/en/about-claude/pricing), Gemini pricing (https://ai.google.dev/gemini-api/docs/pricing), Mistral pricing (https://docs.mistral.ai/inference/pricing), DeepSeek pricing (https://api-docs.deepseek.com/quick_start/pricing/), Groq supported models (https://console.groq.com/docs/models).
+
+### Day 3 progress (2026-12-18)
+
+- User selected estimated blended DeepSeek pricing; implement a labeled 50/50 peak/off-peak average for input cache-miss and output token rates. Cache-hit rates use the same arithmetic blend where a hit is modeled.
+- Verified official batch terms: OpenAI, Anthropic, Google Gemini, and Mistral publish 50% batch discounts for eligible requests with delayed completion; do not apply this to DeepSeek or Groq without a published applicable price.
+- Replaced stale model options with current publicly priced API models from six providers. Groq shows only GPT-OSS 120B/20B with published rates; DeepSeek has two priced families. No contract-only prices or extra tiers were invented.
+- Added `src/lib/pricing.ts`, `PRICING_SOURCES.md`, and `MODEL_TIERS.md`; tier notes distinguish provider claims, benchmark evidence, and task-fit assumptions.
+- Added `src/lib/cost-engine.ts` and `/calculator/estimate`. The engine calculates current-model token cost, applies batch discounts only to declared eligible share and supported models, labels the DeepSeek 50/50 blend, links to price sources, and does not combine discounts.
+- Added five built-in Node unit tests for token math, eligible traffic batch math, DeepSeek blend, unsupported Groq batch discounts, and unknown model rejection.
+- Verification completed: `npm.cmd test` passed (5/5); `npm.cmd run lint` passed; `npm.cmd run build` passed. The app build includes `/calculator/estimate`.
+- Pending modeling decision: repeated-prefix percentage alone cannot estimate cache reads/writes. Asked learner to choose between adding a “requests per cache write” field or using a labeled default of 10 requests per write. Do not include net cache savings until answered and cache-write terms are accounted for.
+- Browser interaction on `/calculator/estimate` has not been manually verified; only unit tests, lint, and production build were run.
+- AI-use note for the eventual RETRO: the assistant researched first-party pricing/model sources, drafted the catalog, deterministic engine, UI, docs, and unit tests, and iterated on test/build errors. The learner chose DeepSeek blended pricing. Do not claim the learner authored or independently verified the generated code; ask what they reviewed/changed and how long the work took before writing personal reflections/build-log entries.
 
 ### Day 4 — Plain-English intake and results
 
@@ -82,7 +96,7 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 
 ## Next chunk
 
-Finish remaining Day 1 work with the learner: run the app locally/view it, review the product assumptions/name, capture actual hours and experience, and do the requested end-of-day learning walkthrough. Do not create a BUILD_LOG entry until actual hours/experience details are known; keep notes truthful.
+Continue Day 3 with the cache reuse choice, then do the end-of-day walkthrough and learner reflection. Do not create a BUILD_LOG entry until actual hours/experience details are known; keep notes truthful.
 
 ### Day 2 progress (2026-12-17)
 

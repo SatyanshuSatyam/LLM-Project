@@ -57,8 +57,8 @@ export default function WorkloadReview() {
                 </dl>
               </article>
             ))}
-            <div className="review-notice"><span aria-hidden="true">i</span><p>These are your entered values. Model comparisons and price-based savings will appear after we add verified pricing and the calculation step.</p></div>
-            <div className="review-actions"><Link className="secondary-button" href="/calculator">← Make changes</Link><button className="primary-button" type="button" disabled>Continue to estimates <span aria-hidden="true">→</span></button></div>
+            <div className="review-notice"><span aria-hidden="true">i</span><p>Prices are estimates from official provider API pricing pages, checked 2026-12-18. Review each workload&apos;s source and assumptions on the next screen.</p></div>
+            <div className="review-actions"><Link className="secondary-button" href="/calculator">← Make changes</Link><Link className="primary-button" href="/calculator/estimate">See cost estimate <span aria-hidden="true">→</span></Link></div>
           </div>
         )}
       </section>

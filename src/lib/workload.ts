@@ -26,12 +26,12 @@ export const workloadStorageKey = "meterwise:workload:v1";
 export const maxWorkloads = 20;
 
 export const modelOptions: Record<Provider, string[]> = {
-  OpenAI: ["GPT-4.1", "GPT-4.1 mini", "GPT-4.1 nano"],
-  Anthropic: ["Claude Sonnet", "Claude Haiku", "Claude Opus"],
-  Google: ["Gemini Pro", "Gemini Flash", "Gemini Flash-Lite"],
-  Mistral: ["Mistral Large", "Mistral Small", "Ministral"],
-  DeepSeek: ["DeepSeek Reasoner", "DeepSeek Chat", "DeepSeek Coder"],
-  Groq: ["Llama 3.3 70B", "Llama 3.1 8B", "Llama 3.1 70B"],
+  OpenAI: ["GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"],
+  Anthropic: ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"],
+  Google: ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini 4 Hydrogen"],
+  Mistral: ["Mistral Large 4", "Mistral Small 4", "Ministral 3 3B"],
+  DeepSeek: ["DeepSeek V4 Pro", "DeepSeek V4.1 Flash"],
+  Groq: ["GPT-OSS 120B", "GPT-OSS 20B"],
 };
 
 export const taskOptions: { value: TaskType; label: string }[] = [
