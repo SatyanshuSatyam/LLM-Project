@@ -50,6 +50,15 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 3. Implement deterministic calculations, levers, and explicit order preventing double counting.
 4. Add engine tests and explain assumptions; commit.
 
+### Day 3 research checkpoint (2026-12-18)
+
+- Pricing/model sources checked against official provider documentation on 2026-12-18. No prices have been added to the application yet.
+- The existing workload form catalog is stale: OpenAI's official pricing page now flags GPT-4.1 family rows as deprecated; Groq lists Llama 3.1/3.3 as Enterprise/Contact Sales, while its published token prices cover GPT-OSS 120B and 20B; DeepSeek's first-party token pricing page lists two API model families (V4.1 Flash and V4 Pro), and prices vary by peak/off-peak time.
+- Mistral's official public table lists price data for Mistral Large 4, Small 4, Ministral 3 3B and other small models. Anthropic's model prices include prompt-length-sensitive Haiku 5.5 pricing. Google's current pricing includes Gemini 4 Carbon/Neon/Hydrogen and scheduled 2027 price/cache changes; dated Gemini 3.8 Flash introductory rates expire 2026-12-31.
+- User has been asked to choose whether DeepSeek's baseline should use conservative peak prices or an estimated blended peak/off-peak rate, and how to represent providers with fewer than three publicly priced current models. Keep dependent catalog/model-tier implementation pending those choices; do not invent missing tiers or silently use unsupported prices.
+- Recommended approach: calculate from dated standard/list rates, apply only separately documented levers; use DeepSeek peak prices as a conservative baseline absent request timing; show only publicly priced model options and document provider catalog gaps where official current catalogs have fewer than three.
+- Sources consulted: OpenAI pricing (https://developers.openai.com/api/docs/pricing), Anthropic pricing (https://platform.claude.com/docs/en/about-claude/pricing), Gemini pricing (https://ai.google.dev/gemini-api/docs/pricing), Mistral pricing (https://docs.mistral.ai/inference/pricing), DeepSeek pricing (https://api-docs.deepseek.com/quick_start/pricing/), Groq supported models (https://console.groq.com/docs/models).
+
 ### Day 4 — Plain-English intake and results
 
 1. Design intake schema and prompt; document full prompt.
@@ -105,3 +114,4 @@ Finish remaining Day 1 work with the learner: run the app locally/view it, revie
 - `.tsx` means TypeScript with HTML-like JSX syntax. Static markup and `map` render repeated cards; current landing page has no state or backend.
 - `globals.css` contains design tokens, layout, responsive breakpoints, and reduced-motion styling.
 - ESLint must ignore `.next/**`, `out/**`, `build/**`, and generated `next-env.d.ts`; otherwise lint scans generated bundles and produces irrelevant failures.
+- Day 3 price catalog must record the checked date and exact API model ID, standard rates, context-specific price tiers, cache/batch terms, and official URL. Do not reuse subscription/web app pricing for API calculations.
