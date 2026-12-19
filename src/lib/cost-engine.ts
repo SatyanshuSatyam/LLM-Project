@@ -14,6 +14,12 @@ export type WorkloadCost = {
   monthlyAfterBatchCost: number;
   monthlyBatchSavings: number;
   comparisons: ModelComparison[];
+  recommendedModelName: string;
+  recommendedProvider: string;
+  recommendedMonthlyBaseCost: number;
+  recommendedMonthlyAfterBatchCost: number;
+  estimatedModelChange: number;
+  recommendedBatchSavings: number;
 };
 
 export type ModelComparison = {
@@ -24,10 +30,21 @@ export type ModelComparison = {
   qualityTier: string;
   meetsQualityPreference: boolean;
   isLowestCostFit: boolean;
+  isTopThreeQualityFit: boolean;
   pricingSource: string;
   isCurrent: boolean;
   monthlyAfterBatchCost: number;
   differenceFromCurrent: number;
+  monthlyBaseCost: number;
+  monthlyBatchSavings: number;
+};
+
+export type LeverEstimate = {
+  modelChange: number;
+  batch: number;
+  caching: null;
+  routing: null;
+  committedCapacity: null;
 };
 
 export type CostEstimate = {
@@ -35,6 +52,11 @@ export type CostEstimate = {
   monthlyBaseTotal: number;
   monthlyAfterBatchTotal: number;
   monthlyBatchSavings: number;
+  optimizedMonthlyTotal: number;
+  estimatedMonthlySavings: number;
+  estimatedAnnualSavings: number;
+  estimatedMonthlyCostIncrease: number;
+  savingsByLever: LeverEstimate;
   annualBaseTotal: number;
   annualAfterBatchTotal: number;
   notes: string[];
@@ -79,14 +101,20 @@ export function estimateMonthlyCost(lines: WorkloadLine[]): CostEstimate {
         qualityTier: candidate.qualityTier,
         meetsQualityPreference,
         isLowestCostFit: false as boolean,
+        isTopThreeQualityFit: false as boolean,
         pricingSource: candidate.pricingSource,
         isCurrent: candidate.id === model.id,
         monthlyAfterBatchCost: candidateMonthlyAfterBatchCost,
         differenceFromCurrent: roundCost(candidateMonthlyAfterBatchCost - monthlyAfterBatchCost),
+        monthlyBaseCost: roundCost(candidateBase),
+        monthlyBatchSavings: roundCost(candidateSavings),
       } satisfies ModelComparison;
     }).sort((a, b) => a.monthlyAfterBatchCost - b.monthlyAfterBatchCost);
     const bestFit = comparisons.find((candidate) => candidate.meetsQualityPreference);
-    if (bestFit) bestFit.isLowestCostFit = true;
+    if (!bestFit) throw new Error(`No catalog model currently meets the ${line.qualityRequirement} quality preference.`);
+    bestFit.isLowestCostFit = true;
+    comparisons.filter((candidate) => candidate.meetsQualityPreference).slice(0, 3)
+      .forEach((candidate) => { candidate.isTopThreeQualityFit = true; });
     return {
       lineId: line.id,
       modelName: model.name,
@@ -98,24 +126,48 @@ export function estimateMonthlyCost(lines: WorkloadLine[]): CostEstimate {
       monthlyAfterBatchCost: roundCost(monthlyAfterBatchCost),
       monthlyBatchSavings: roundCost(monthlyBatchSavings),
       comparisons,
+      recommendedModelName: bestFit.modelName,
+      recommendedProvider: bestFit.provider,
+      recommendedMonthlyBaseCost: bestFit.monthlyBaseCost,
+      recommendedMonthlyAfterBatchCost: bestFit.monthlyAfterBatchCost,
+      estimatedModelChange: roundCost(monthlyBaseCost - bestFit.monthlyBaseCost),
+      recommendedBatchSavings: bestFit.monthlyBatchSavings,
     };
   });
 
   const monthlyBaseTotal = sum(lineCosts.map((cost) => cost.monthlyBaseCost));
   const monthlyAfterBatchTotal = sum(lineCosts.map((cost) => cost.monthlyAfterBatchCost));
   const monthlyBatchSavings = sum(lineCosts.map((cost) => cost.monthlyBatchSavings));
+  const recommendedBatchSavings = sum(lineCosts.map((cost) => cost.recommendedBatchSavings));
+  const optimizedMonthlyTotal = sum(lineCosts.map((cost) => cost.recommendedMonthlyAfterBatchCost));
+  const estimatedModelChange = sum(lineCosts.map((cost) => cost.estimatedModelChange));
+  const estimatedMonthlySavings = roundCost(monthlyBaseTotal - optimizedMonthlyTotal);
   return {
     lines: lineCosts,
     monthlyBaseTotal,
     monthlyAfterBatchTotal,
     monthlyBatchSavings,
+    optimizedMonthlyTotal,
+    estimatedMonthlySavings,
+    estimatedAnnualSavings: roundCost(estimatedMonthlySavings * 12),
+    estimatedMonthlyCostIncrease: roundCost(Math.max(0, -estimatedMonthlySavings)),
+    savingsByLever: {
+      modelChange: estimatedModelChange,
+      batch: recommendedBatchSavings,
+      caching: null,
+      routing: null,
+      committedCapacity: null,
+    },
     annualBaseTotal: roundCost(monthlyBaseTotal * 12),
     annualAfterBatchTotal: roundCost(monthlyAfterBatchTotal * 12),
     notes: [
       "Estimate uses published API token list prices checked 2026-12-19; provider prices can change.",
       "DeepSeek rates use an estimated 50/50 average of published peak and off-peak prices.",
-      "Batch savings apply only to the eligible share and only when this model has a published discount.",
-      "Caching is not included yet because prefix reuse and cache-write frequency are not known.",
+      "The optimized estimate selects the lowest-cost catalog model that meets the chosen starting quality tier, then applies only its supported batch discount to eligible traffic.",
+      "The model-change amount compares current-model list price with the selected fit model's list price; it can be negative if meeting the quality preference costs more.",
+      "Caching is not estimated: repeated-prefix share does not tell us cache hits, write frequency, or cache lifetime.",
+      "Request routing is not estimated: the form does not record how many requests are easy enough to route to a smaller model.",
+      "Meterline committed-capacity savings are not estimated in this version; the assignment's flat 20% is a hypothetical offer, not a provider price.",
     ],
   };
 }

@@ -65,6 +65,10 @@ test("compares every catalog model independently for a workload", () => {
   assert.ok(comparisons.every((candidate, index) => index === 0 || candidate.monthlyAfterBatchCost >= comparisons[index - 1].monthlyAfterBatchCost));
   assert.equal(comparisons.filter((candidate) => candidate.isLowestCostFit).length, 1);
   assert.equal(comparisons.find((candidate) => candidate.isLowestCostFit).qualityTier, "balanced");
+  assert.equal(comparisons.filter((candidate) => candidate.isTopThreeQualityFit).length, 3);
+  assert.equal(result.optimizedMonthlyTotal, result.lines[0].recommendedMonthlyAfterBatchCost);
+  assert.equal(result.estimatedMonthlySavings, result.monthlyBaseTotal - result.optimizedMonthlyTotal);
+  assert.equal(result.savingsByLever.caching, null);
 });
 
 test("ranks multi-workload lines separately using each line's quality preference", () => {

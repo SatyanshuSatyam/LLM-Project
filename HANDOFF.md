@@ -88,6 +88,16 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 3. Build results summary, line comparisons, lever chart, and savings-specific messaging.
 4. Add AI validation tests, walkthrough, commit.
 
+### Day 4 progress (2026-12-19)
+
+- Added optional plain-English workload intake. The browser sends the description to a server-side Next.js endpoint; the OpenAI key is never placed in client code. The description is bounded, not stored by Meterwise, and the manual form remains available.
+- The server requests strict structured JSON, then independently checks provider/model pairing, allowed task and quality labels, numeric ranges, line count, and inferred-field labels before returning the draft. The UI labels every inferred value as an AI estimate and pauses calculation until the learner reviews and confirms it. A refusal, missing key, incomplete response, bad output, timeout, or API error shows a manual-entry fallback.
+- Added `PROMPTS.md` with the prompt, schema, validation approach, and official documentation references. No real model request or prompt iteration was performed, so it records that rather than inventing results. Added `.env.example` for local configuration.
+- The results panel now shows current and recommended monthly/annual estimates, savings, per-line comparisons across the model catalog, and a breakdown of model-change and batch savings. Quality-fit and lowest-cost tier-compatible options are marked per workload. Cache savings, routing savings, and Meterline committed-capacity discounts are explicitly shown as “Not estimated” because the available workload fields do not determine those values; no unsupported savings claim is generated. This carries forward the Day 3 cache-reuse question and means those assignment cost levers still need a modeled assumption/input.
+- Official OpenAI Structured Outputs, Responses API, and prompt caching docs were consulted. The implementation follows strict schema output and `store:false`, while still validating business rules in application code. No API call was made, so live provider output is not verified and could incur cost if tested with a real key.
+- Verification completed: all 11 `npm.cmd test` tests pass; `npm.cmd run lint` and `npm.cmd run build` pass. A production server returned HTTP 200 for `/calculator`, and a too-short `/api/intake` request returned HTTP 400 before reaching the model. Browser interaction and a real model response remain unverified.
+- AI-use note for RETRO: AI drafted the intake prompt/schema, route, validation, results UI, tests, and docs, and consulted official provider documentation. No personal reflection or actual-hours entry has been invented; ask the learner what they reviewed and how long the work took before writing those deliverables.
+
 ### Day 5 — Sharing, leads, and launch plumbing
 
 1. Choose and configure backend/email approach; document environment variables.
@@ -104,7 +114,7 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 
 ## Next chunk
 
-Continue Day 3 with the cache reuse choice, then do the end-of-day walkthrough and learner reflection. Do not create a BUILD_LOG entry until actual hours/experience details are known; keep notes truthful.
+Continue Day 4 review with the learner, then resolve the still-open Day 3 cache-reuse input/default and finish the unmodeled cache/routing/committed-capacity savings levers before claiming the complete assignment cost engine. Do not create a BUILD_LOG entry until actual hours/experience details are known; keep notes truthful.
 
 ### Day 2 progress (2026-12-17)
 
