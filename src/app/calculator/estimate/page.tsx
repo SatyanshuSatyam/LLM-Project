@@ -1,5 +1,5 @@
-import EstimateResults from "./estimate-results";
+import { redirect } from "next/navigation";
 
 export default function EstimatePage() {
-  return <EstimateResults />;
+  redirect("/calculator");
 }

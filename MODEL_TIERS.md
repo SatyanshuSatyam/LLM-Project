@@ -43,4 +43,4 @@ This task table is product policy and engineering judgment, not a benchmark resu
 
 ## Current implementation limit
 
-The current estimate prices the user's selected model and applies its explicit batch-eligible share. It does not yet switch models based on task/quality tier, nor claim quality equivalence. Routing recommendations need a user-visible policy and representative evaluation data before they can be presented as reliable savings.
+The current estimate prices the user's selected model and applies its explicit batch-eligible share. The results also compare that same token volume across all currently priced catalog models, but do not switch models automatically or claim quality equivalence. Routing recommendations need a user-visible policy and representative evaluation data before they can be presented as reliable savings.

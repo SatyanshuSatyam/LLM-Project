@@ -1,4 +1,4 @@
-import WorkloadReview from "./workload-review";
+import { redirect } from "next/navigation";
 
 export const metadata = {
   title: "Review your workload — Meterwise",
@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function ReviewPage() {
-  return <WorkloadReview />;
+  redirect("/calculator");
 }

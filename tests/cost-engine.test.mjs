@@ -56,6 +56,31 @@ test("does not invent batch savings for Groq models", () => {
   assert.equal(result.monthlyBatchSavings, 0);
 });
 
+test("compares every catalog model independently for a workload", () => {
+  const result = estimateMonthlyCost([line()]);
+  const comparisons = result.lines[0].comparisons;
+  assert.equal(comparisons.length, 17);
+  assert.equal(comparisons.filter((candidate) => candidate.isCurrent).length, 1);
+  assert.equal(comparisons.find((candidate) => candidate.isCurrent).monthlyAfterBatchCost, result.lines[0].monthlyAfterBatchCost);
+  assert.ok(comparisons.every((candidate, index) => index === 0 || candidate.monthlyAfterBatchCost >= comparisons[index - 1].monthlyAfterBatchCost));
+  assert.equal(comparisons.filter((candidate) => candidate.isLowestCostFit).length, 1);
+  assert.equal(comparisons.find((candidate) => candidate.isLowestCostFit).qualityTier, "balanced");
+});
+
+test("ranks multi-workload lines separately using each line's quality preference", () => {
+  const result = estimateMonthlyCost([
+    line({ qualityRequirement: "frontier", taskType: "agentic" }),
+    line({ id: "second", provider: "Anthropic", model: "Claude Sonnet 5.5", requestsPerMonth: 500, batchEligiblePercent: 100, qualityRequirement: "cheapest", taskType: "classification" }),
+  ]);
+  assert.equal(result.lines.length, 2);
+  assert.equal(result.lines[0].comparisons.length, 17);
+  assert.equal(result.lines[1].comparisons.length, 17);
+  assert.equal(result.lines[0].comparisons.find((candidate) => candidate.isLowestCostFit).qualityTier, "frontier");
+  assert.equal(result.lines[1].comparisons.find((candidate) => candidate.isLowestCostFit).qualityTier, "economy");
+  assert.equal(result.lines[0].comparisons.filter((candidate) => candidate.meetsQualityPreference).every((candidate) => candidate.qualityTier === "frontier"), true);
+  assert.ok(result.lines.every((workload) => workload.comparisons.every((candidate) => Number.isFinite(candidate.differenceFromCurrent))));
+});
+
 test("rejects a model without a public price in the catalog", () => {
   assert.throws(() => estimateMonthlyCost([line({ model: "Not in catalog" })]), /No dated public price found/);
 });

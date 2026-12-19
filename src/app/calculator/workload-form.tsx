@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import LiveEstimate from "./live-estimate";
 import {
   createWorkloadLine,
   isWorkloadFormState,
@@ -37,10 +37,9 @@ function NumberField({ label, value, onChange, min = 0, max, suffix }: {
 }
 
 export default function WorkloadForm() {
-  const router = useRouter();
   const [lines, setLines] = useState<WorkloadLine[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const validationErrors = lines.length > 0 ? validateWorkloads(lines) : [];
   const [saveMessage, setSaveMessage] = useState("Loading saved workloads…");
 
   useEffect(() => {
@@ -80,28 +79,21 @@ export default function WorkloadForm() {
 
   function addLine() {
     if (lines.length >= maxWorkloads) return;
-    setValidationErrors([]);
     setLines((current) => [...current, createWorkloadLine()]);
-  }
-
-  function reviewWorkload() {
-    const errors = validateWorkloads(lines);
-    setValidationErrors(errors);
-    if (errors.length === 0) router.push("/calculator/review");
   }
 
   return (
     <main className="calculator-page">
       <nav className="topbar calculator-topbar" aria-label="Main navigation">
         <Link className="brand" href="/" aria-label="Meterwise home"><span className="brand-mark">m</span>meterwise</Link>
-        <span className="calculator-step">WORKLOAD INPUT <span>01 / 03</span></span>
+        <span className="calculator-step">WORKLOAD + LIVE ESTIMATE</span>
       </nav>
       <section className="calculator-main">
         <Link className="back-link" href="/">← Back to overview</Link>
         <div className="calculator-heading">
           <p className="eyebrow"><span className="status-dot" /> Start with what you know</p>
           <h1>What does your<br />workload <span>look like?</span></h1>
-          <p className="hero-description">Add each kind of AI work separately. Estimates come later, after you review these details.</p>
+          <p className="hero-description">Add each kind of AI work separately. Your estimate and model comparison update below as you edit.</p>
         </div>
 
         <div className="form-toolbar">
@@ -134,9 +126,10 @@ export default function WorkloadForm() {
             <button className="add-another" type="button" onClick={addLine} disabled={lines.length >= maxWorkloads}>＋ Add another workload</button>
           </div>
         )}
-        {validationErrors.length > 0 && <div className="validation-summary" role="alert"><strong>Check these details before continuing:</strong><ul>{validationErrors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
-        <div className="form-footer"><p role="status"><span className="save-dot" />{saveMessage}</p><button className="primary-button" type="button" disabled={!loaded || lines.length === 0} onClick={reviewWorkload}>Review workload <span aria-hidden="true">→</span></button></div>
-        <p className="catalog-note">Model choices reflect publicly priced API models checked 2026-12-18. Estimates include source links and assumptions.</p>
+        {validationErrors.length > 0 && <div className="validation-summary" role="alert"><strong>Check these details:</strong><ul>{validationErrors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
+        <LiveEstimate lines={lines} />
+        <div className="form-footer"><p role="status"><span className="save-dot" />{saveMessage}</p></div>
+        <p className="catalog-note">Model choices reflect publicly priced API models checked 2026-12-19. Estimates include source links and assumptions.</p>
       </section>
       <footer><Link className="brand footer-brand" href="/"><span className="brand-mark">m</span>meterwise</Link><span>Your draft stays in this browser.</span></footer>
     </main>

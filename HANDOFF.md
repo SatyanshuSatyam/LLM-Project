@@ -4,7 +4,7 @@
 
 Meterwise is a new, educational six-day build of the Credex/Meterline LLM Cost Optimizer assignment. The assignment PDF is at `C:\Users\satya\Downloads\Web Dev Assignment 2026 Credex.pdf`.
 
-## Current state (2026-12-17)
+## Current state (2026-12-19)
 
 - Workspace was empty when work started; no existing handoff was supplied.
 - Selected stack: Next.js 15, React 19, TypeScript, App Router.
@@ -13,6 +13,7 @@ Meterwise is a new, educational six-day build of the Credex/Meterline LLM Cost O
 - Dependencies are now installed and `package-lock.json` exists. `npm.cmd run lint` and `npm.cmd run build` both pass after ESLint was configured to ignore generated `.next` files and `next-env.d.ts`.
 - Localhost issue investigated: port 3000 was occupied by an unrelated process; a stale `.next` cache also caused an incorrect page response on an alternate dev port. Removed only the workspace's generated `.next` folder and confirmed a fresh dev server on port 3002 responds HTTP 200 with title `Meterwise — Make every model call count`. To use port 3000, stop the unrelated process first or use `npm.cmd run dev -- --port 3002`.
 - Node v24.21.0 and Git 2.56.0 are available. PowerShell blocks `npm.ps1`; use `npm.cmd`.
+- Added [docs/ASSIGNMENT_GUIDE.md](./docs/ASSIGNMENT_GUIDE.md), a detailed, plain-language explanation of all eight pages of the assignment. It separates the PDF's requirements from learner-approved Meterwise choices and marks MVP items that are not yet implemented.
 
 ## Product / scope
 
@@ -68,10 +69,17 @@ Required submission docs include README, ARCHITECTURE, BUILD_LOG, RETRO, TESTS, 
 - Added `src/lib/pricing.ts`, `PRICING_SOURCES.md`, and `MODEL_TIERS.md`; tier notes distinguish provider claims, benchmark evidence, and task-fit assumptions.
 - Added `src/lib/cost-engine.ts` and `/calculator/estimate`. The engine calculates current-model token cost, applies batch discounts only to declared eligible share and supported models, labels the DeepSeek 50/50 blend, links to price sources, and does not combine discounts.
 - Added five built-in Node unit tests for token math, eligible traffic batch math, DeepSeek blend, unsupported Groq batch discounts, and unknown model rejection.
-- Verification completed: `npm.cmd test` passed (5/5); `npm.cmd run lint` passed; `npm.cmd run build` passed. The app build includes `/calculator/estimate`.
+- Verification completed after the single-page change: `npm.cmd test` passed (7/7), `npm.cmd run lint` passed, and `npm.cmd run build` passed. Legacy `/calculator/review` and `/calculator/estimate` routes now redirect to `/calculator`.
+- On 2026-12-19, at the learner's suggestion, the results page was expanded to compare the same workload against all 17 currently priced models in the catalog. Rows are sorted by estimated monthly cost, identify the selected model as the baseline, show the delta from it, and link to official provider pricing. A note explains that equal token-count assumptions do not establish equal answer quality or output length.
+- On 2026-12-19, the learner asked to remove the intermediate review step and keep calculation with inputs. `/calculator` now renders a live estimate beneath the inputs, recalculating on edits. Multiple workload cards display in two columns on wider screens.
+- `/calculator/review` and `/calculator/estimate` now redirect to `/calculator` so old bookmarks lead to the one-page flow. The comparison is explained as a token-price estimate: same token counts across models do not predict quality, real output length, latency, or context compatibility.
+- In response to the learner's request that the leading comparison vary by workload, comparisons are now calculated separately per workload. Each row uses that line's request volume, input/output mix, batch-eligible share, and quality preference. A single grouped table shows all 17 priced models for every workload, marks tier fit and the lowest-cost tier-compatible candidate, and shows the delta from that line's current model.
+- Workload task type is displayed as context but does not yet alter candidate eligibility or cost ranking. Quality-tier constraints are a transparent product heuristic from `MODEL_TIERS.md`, not benchmark guarantees; the suggested candidate needs workload-specific evaluation.
+- Added tests for independent 17-model comparisons and different per-workload quality constraints. `npm.cmd test` (7/7), `npm.cmd run lint`, and `npm.cmd run build` pass after this change.
+- Official provider pricing pages were rechecked on 2026-12-19. The comparison treats catalog prices as dated list rates, and applies each model's supported batch savings only to the workload's eligible share.
 - Pending modeling decision: repeated-prefix percentage alone cannot estimate cache reads/writes. Asked learner to choose between adding a “requests per cache write” field or using a labeled default of 10 requests per write. Do not include net cache savings until answered and cache-write terms are accounted for.
-- Browser interaction on `/calculator/estimate` has not been manually verified; only unit tests, lint, and production build were run.
-- AI-use note for the eventual RETRO: the assistant researched first-party pricing/model sources, drafted the catalog, deterministic engine, UI, docs, and unit tests, and iterated on test/build errors. The learner chose DeepSeek blended pricing. Do not claim the learner authored or independently verified the generated code; ask what they reviewed/changed and how long the work took before writing personal reflections/build-log entries.
+- Browser interaction on the revised one-page calculator has not been manually verified; only unit tests, lint, and production build were run.
+- AI-use note for the eventual RETRO: the assistant researched first-party pricing/model sources, drafted the catalog, deterministic engine, UI, docs, and unit tests, and iterated on test/build errors. The learner chose DeepSeek blended pricing and proposed cross-model comparison plus a live one-page calculator. The learner's reflection: cost alone is insufficient; trust and capability matter, and more capable models may consider additional details that can affect the workload. Do not claim the learner authored or independently verified the generated code; ask what they reviewed/changed and how long the work took before writing personal reflections/build-log entries.
 
 ### Day 4 — Plain-English intake and results
 

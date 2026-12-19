@@ -46,3 +46,39 @@ footer{max-width:1088px;margin:auto;padding:19px 36px 28px;border-top:1px solid 
 .estimate-notes p{font-size:10px}
 .review-card-title a{color:var(--green);font-size:10px;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:560px){.estimate-total{align-items:flex-start;flex-direction:column}.estimate-before{width:100%;grid-template-columns:1fr auto}}
+.model-comparisons{margin-top:23px}
+.comparison-heading h3{margin:0 0 5px;font-family:Manrope,sans-serif;font-size:14px;letter-spacing:-.3px}
+.comparison-heading p,.comparison-caveat{margin:0 0 11px;color:#79867e;font-size:10px;line-height:1.55}
+.comparison-table-wrap{max-width:100%;overflow:auto;border:1px solid #e7eae1;border-radius:7px;background:#fff}
+.comparison-table{width:100%;min-width:760px;border-collapse:collapse;text-align:left;font-size:10px}
+.comparison-table th,.comparison-table td{padding:10px 11px;border-bottom:1px solid #edf0ea;vertical-align:top}
+.comparison-table thead th{position:sticky;top:0;background:#f6f8f1;color:#718077;font-size:9px;white-space:nowrap}
+.comparison-table tbody th{min-width:135px;font-weight:600}
+.comparison-table tbody th strong,.comparison-table tbody th span{display:block}
+.comparison-table tbody th span{margin-top:4px;color:#849087;font-size:9px;font-weight:400}
+.comparison-table .comparison-workload-heading th{min-width:0;background:#edf3e4;color:#344638;font-size:10px;letter-spacing:.1px}
+.comparison-table td:nth-child(2){min-width:150px;color:#718077;line-height:1.5}
+.comparison-table td:nth-child(3){min-width:200px;color:#718077;line-height:1.5}
+.comparison-table td:nth-child(4),.comparison-table td:nth-child(5){white-space:nowrap;font-weight:700}
+.comparison-table td a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.comparison-current{background:#f4f8e9}
+.comparison-caveat{margin:10px 0 0}
+.workload-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workload-list .add-another{grid-column:1/-1}
+.live-estimate{margin-top:38px;padding:24px;border:1px solid #dfe7d8;border-radius:10px;background:#fff;box-shadow:0 12px 36px #20352908}
+.estimate-section-heading h2{margin:0 0 6px;font-family:Manrope,sans-serif;font-size:28px;letter-spacing:-1px}
+.estimate-section-heading>p:last-child{margin:0 0 18px;color:#718077;font-size:11px}
+.live-estimate-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 24px}
+.live-estimate-summary>div{display:grid;gap:7px;padding:12px;border-radius:7px;background:#f5f7f1}
+.live-estimate-summary span{color:#77847c;font-size:9px;line-height:1.4}
+.live-estimate-summary strong{color:var(--green);font-family:Manrope,sans-serif;font-size:17px;letter-spacing:-.4px}
+.selected-workload-costs{margin:0 0 24px}
+.selected-workload-costs h3,.comparison-heading h3{margin:0 0 8px;font-family:Manrope,sans-serif;font-size:14px;letter-spacing:-.3px}
+.selected-cost-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #edf0ea;color:#65736a;font-size:10px}
+.selected-cost-row strong{color:var(--ink);white-space:nowrap}
+.live-estimate .comparison-heading{margin-bottom:10px}
+.live-estimate-notes{margin-top:15px;padding:14px;border-radius:7px;background:#f1f5e8;color:#55664c;font-size:10px;line-height:1.6}
+.live-estimate-notes ul{margin:7px 0;padding-left:17px}
+.live-estimate-notes p{margin:0}
+@media(max-width:760px){.workload-list{grid-template-columns:1fr}.live-estimate-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.live-estimate{padding:16px}.selected-cost-row{align-items:flex-start;flex-direction:column;gap:4px}.live-estimate-summary strong{font-size:15px}}

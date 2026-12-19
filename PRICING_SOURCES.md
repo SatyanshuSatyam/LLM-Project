@@ -1,6 +1,6 @@
 # Pricing sources
 
-All values below are USD per million tokens for paid API usage. Prices and model availability were checked on 2026-12-18. This is a point-in-time estimate, not a quote. Check each source again before presenting a real budget.
+All values below are USD per million tokens for paid API usage. Prices and model availability were rechecked against official pages on 2026-12-19. This is a point-in-time estimate, not a quote. Check each source again before presenting a real budget.
 
 ## Catalog and calculation choices
 
@@ -10,6 +10,7 @@ All values below are USD per million tokens for paid API usage. Prices and model
 - Calculations use per-request input/output tokens times monthly request count. For providers with input-length price tiers (Anthropic Haiku), this MVP assumes prompts fall within the first listed input tier. Long-context requests can cost more.
 - Cache savings require both a cache read price and a cache write/storage estimate. A repeated-prefix percentage alone is insufficient. The app must disclose its reuse/write assumption, and should avoid claiming net cache savings until that assumption is explicit.
 - This catalog shows only publicly priced models selected for this MVP. Provider catalogs may include additional models or contract-only rates.
+- The results page compares each workload across every model in this catalog, holding that workload's input/output token counts constant. The user's selected model remains the baseline; alternative rows show the estimated monthly delta and official price link.
 
 ## Catalog rates
 
