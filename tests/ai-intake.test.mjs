@@ -12,8 +12,10 @@ function workload(overrides = {}) {
     taskType: "chat",
     qualityRequirement: "good-enough",
     repeatedPrefixPercent: 40,
+    cacheRequestsPerWrite: 10,
     batchEligiblePercent: 0,
-    inferredFields: ["inputTokens", "repeatedPrefixPercent"],
+    routingEligiblePercent: 0,
+    inferredFields: ["inputTokens", "repeatedPrefixPercent", "cacheRequestsPerWrite", "routingEligiblePercent"],
     explanation: "The user said 40k chats and a shared prompt but gave no exact prompt size.",
     ...overrides,
   };
@@ -29,7 +31,7 @@ test("accepts valid multi-workload intake and keeps inferred fields visible", ()
 
   assert.equal(result.error, undefined);
   assert.equal(result.draft.workloads.length, 2);
-  assert.deepEqual(result.draft.workloads[0].inferredFields, ["inputTokens", "repeatedPrefixPercent"]);
+  assert.deepEqual(result.draft.workloads[0].inferredFields, ["inputTokens", "repeatedPrefixPercent", "cacheRequestsPerWrite", "routingEligiblePercent"]);
 });
 
 test("rejects model names that do not belong to the selected provider", () => {
@@ -39,6 +41,11 @@ test("rejects model names that do not belong to the selected provider", () => {
 
 test("rejects values outside the form's safe numeric limits", () => {
   const result = validateIntakeDraft({ workloads: [workload({ requestsPerMonth: 900_000_000 })] });
+  assert.match(result.error, /outside the allowed input limits/);
+});
+
+test("rejects AI estimates that assign more than all traffic to batch and routing", () => {
+  const result = validateIntakeDraft({ workloads: [workload({ batchEligiblePercent: 70, routingEligiblePercent: 40 })] });
   assert.match(result.error, /outside the allowed input limits/);
 });
 

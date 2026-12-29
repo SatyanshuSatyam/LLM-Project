@@ -1,9 +1,11 @@
 import { intakeJsonSchema, intakeSystemPrompt, validateIntakeDraft } from "@/lib/ai-intake";
+import { reserveAiRequest } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
 
 const maxDescriptionLength = 2_500;
 const maxOutputTokens = 1_200;
+const intakeModel = "gpt-6-luna";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -23,6 +25,22 @@ export async function POST(request: Request) {
     return Response.json({ error: "AI intake is not configured yet. You can still add a workload with the manual form below." }, { status: 503 });
   }
 
+  let reservation;
+  try {
+    reservation = await reserveAiRequest(request);
+  } catch {
+    return Response.json({ error: "AI intake safety limits are unavailable. Please use the manual form." }, { status: 503 });
+  }
+  if (!reservation) {
+    return Response.json({ error: "AI intake safety limits are not configured yet. Please use the manual form." }, { status: 503 });
+  }
+  if (!reservation.allowed) {
+    const limitedByIp = reservation.reason === "rate_limit";
+    return Response.json({ error: limitedByIp
+      ? "Too many AI intake requests. Please wait 15 minutes or use the manual form."
+      : "The shared daily AI allowance has been reached. AI intake will return tomorrow; the manual form still works." }, { status: limitedByIp ? 429 : 503 });
+  }
+
   try {
     const upstream = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
@@ -31,7 +49,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_INTAKE_MODEL || "gpt-6-luna",
+        model: intakeModel,
         store: false,
         max_output_tokens: maxOutputTokens,
         input: [

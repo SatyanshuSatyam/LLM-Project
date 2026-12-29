@@ -29,7 +29,9 @@ function toWorkloadLine(draft: ExtractedWorkload & { id: string }): WorkloadLine
     taskType: draft.taskType,
     qualityRequirement: draft.qualityRequirement,
     repeatedPrefixPercent: draft.repeatedPrefixPercent,
+    cacheRequestsPerWrite: draft.cacheRequestsPerWrite,
     batchEligiblePercent: draft.batchEligiblePercent,
+    routingEligiblePercent: draft.routingEligiblePercent,
   };
 }
 
@@ -71,7 +73,11 @@ export default function WorkloadForm() {
       if (stored) {
         const parsed: unknown = JSON.parse(stored);
         if (isWorkloadFormState(parsed)) {
-          setLines(parsed.lines);
+          setLines(parsed.lines.map((line) => ({
+            ...line,
+            cacheRequestsPerWrite: line.cacheRequestsPerWrite ?? 10,
+            routingEligiblePercent: line.routingEligiblePercent ?? 0,
+          })));
           setSaveMessage("Your workloads were restored from this browser.");
         } else {
           localStorage.removeItem(workloadStorageKey);
@@ -199,7 +205,7 @@ export default function WorkloadForm() {
         </section>
 
         <div className="form-toolbar">
-          <div><h2>Your workloads <span className="line-count">{lines.length}</span></h2><p>Different tasks or models belong on separate lines.</p></div>
+          <div><h2>Your workloads <span className="line-count">{lines.length}</span></h2><p>Different tasks or models belong on separate lines.</p><p>Cache assumes the repeated prefix is reused this many requests before a new write. Routing is a what-if for requests you believe a cheaper model can handle. Keep batch and routing shares at 100% or less combined.</p></div>
           <button className="secondary-button" type="button" onClick={addLine} disabled={lines.length >= maxWorkloads}>＋ Add workload</button>
         </div>
 
@@ -226,7 +232,9 @@ export default function WorkloadForm() {
                   <NumberField label="Output tokens per request" value={line.outputTokens} onChange={(outputTokens) => updateLine(line.id, { outputTokens })} inferred={inferred(line.id, "outputTokens")} />
                   <label className="field"><span>Quality requirement{inferred(line.id, "qualityRequirement") && <em className="inferred-tag">AI estimate</em>}</span><select value={line.qualityRequirement} onChange={(event) => updateLine(line.id, { qualityRequirement: event.target.value as WorkloadLine["qualityRequirement"] })}>{qualityOptions.map((quality) => <option value={quality.value} key={quality.value}>{quality.label}</option>)}</select></label>
                   <NumberField label="Repeated input prefix" value={line.repeatedPrefixPercent} onChange={(repeatedPrefixPercent) => updateLine(line.id, { repeatedPrefixPercent })} max={100} suffix="%" inferred={inferred(line.id, "repeatedPrefixPercent")} />
+                  <NumberField label="Requests per cache write" value={line.cacheRequestsPerWrite} onChange={(cacheRequestsPerWrite) => updateLine(line.id, { cacheRequestsPerWrite })} min={1} inferred={inferred(line.id, "cacheRequestsPerWrite")} />
                   <NumberField label="Requests that can wait 24h" value={line.batchEligiblePercent} onChange={(batchEligiblePercent) => updateLine(line.id, { batchEligiblePercent })} max={100} suffix="%" inferred={inferred(line.id, "batchEligiblePercent")} />
+                  <NumberField label="Simple requests for cheaper routing" value={line.routingEligiblePercent} onChange={(routingEligiblePercent) => updateLine(line.id, { routingEligiblePercent })} max={100} suffix="%" inferred={inferred(line.id, "routingEligiblePercent")} />
                 </div>
               </article>
             ))}

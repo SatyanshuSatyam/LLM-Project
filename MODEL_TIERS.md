@@ -21,7 +21,7 @@ These labels describe relative positioning within a provider's currently priced 
 | RAG / Q&A | Frontier for complex synthesis and conflicting sources | Balanced for grounded, sourced answers | Economy for direct retrieval and simple answer extraction |
 | Agentic / multi-step | Frontier for long-horizon autonomy and recovery | Balanced for bounded workflows with checkpoints | Economy only for narrow, low-risk tools with strict limits |
 
-This task table is product policy and engineering judgment, not a benchmark result. Treat quality requirement as a constraint; do not present the cheapest candidate as equivalent without evaluation evidence.
+This task table is product policy and engineering judgment, not a benchmark result. In code, a `cheapest` preference allows economy candidates for all tasks except code generation and agentic/multi-step work, which require at least balanced tier. A `good-enough` preference allows balanced or frontier, and `frontier` requires frontier. Routing remains a separate user-declared subset and is explicitly a quality-validation scenario. Do not present the cheapest candidate as equivalent without evaluation evidence.
 
 ## Source-backed examples in the MVP catalog
 
@@ -30,7 +30,7 @@ This task table is product policy and engineering judgment, not a benchmark resu
 | OpenAI | GPT-6.3 Astra | GPT-6.2 Sol | GPT-6 Luna | [Model selection guide](https://developers.openai.com/api/docs/models) describes Astra for hardest projects, Sol for intelligence/cost balance, and Luna for cost-sensitive/high-volume work. |
 | Anthropic | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 | [Model and pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) positions Opus for long-running agentic work, Sonnet for speed/intelligence balance, and Haiku for high-volume latency-sensitive tasks. |
 | Google | Gemini 4 Carbon | Gemini 4 Neon | Gemini 4 Hydrogen | [Gemini API pricing/model descriptions](https://ai.google.dev/gemini-api/docs/pricing) describes Carbon for complex reasoning, Neon for frontier-level intelligence across complex work, and Hydrogen for speed and everyday coding/agents. |
-| Mistral | Mistral Large 4 | Mistral Small 4 | Ministral 3 3B | [Model catalog and prices](https://docs.mistral.ai/inference/pricing) lists these current generalist models; [Large 4 model documentation](https://docs.mistral.ai/models/mistral-large-4-0) calls Large 4 an open-weight hybrid instruct/reasoning model. Small/Ministral tier placement here is a price/capacity heuristic, not a claim that every task succeeds. |
+| Mistral | Mistral Large 4 | Mistral Small 4 | Mistral 5 Nano | [Model catalog and prices](https://docs.mistral.ai/inference/pricing) and [Mistral 5 Nano release notes](https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview) support these placements. Nano is in public preview and positioned for high-volume, cost-sensitive reasoning; its preview status is disclosed in the product. |
 | DeepSeek | V4 Pro | V4.1 Flash | V4.1 Flash | [Official pricing/model table](https://api-docs.deepseek.com/quick_start/pricing/) publishes two API model families. The catalog does not claim three tiers where only two priced families are present. |
 | Groq hosted open weights | GPT-OSS 120B | GPT-OSS 120B | GPT-OSS 20B | [Groq supported model list](https://console.groq.com/docs/models) publishes prices for these two hosted GPT-OSS models; the tier assignment is a size/cost heuristic pending workload evaluation. |
 
