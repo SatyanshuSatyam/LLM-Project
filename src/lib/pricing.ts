@@ -29,7 +29,7 @@ const sources = {
   groq: "https://console.groq.com/docs/models",
 } as const;
 
-/** USD per million tokens. Prices checked 2026-12-20; update with the sources before release. */
+/** USD per million tokens. Official catalog values checked 2026-12-29; recheck before a real budget decision. */
 export const pricedModels: PricedModel[] = [
   { id: "gpt-6.3-astra", name: "GPT-6.3 Astra", provider: "OpenAI", inputPerMillion: 8, outputPerMillion: 40, cachedInputPerMillion: 0.4, cacheWritePerMillion: 10, cacheMinTokens: 1024, batchDiscount: 0.5, pricingSource: sources.openai, positioning: "Flagship for the hardest reasoning and coding work.", qualityTier: "frontier" },
   { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", provider: "OpenAI", inputPerMillion: 2, outputPerMillion: 10, cachedInputPerMillion: 0.1, cacheWritePerMillion: 2.5, cacheMinTokens: 1024, batchDiscount: 0.5, pricingSource: sources.openai, positioning: "Balanced everyday model for coding and agents.", qualityTier: "balanced" },
@@ -37,6 +37,9 @@ export const pricedModels: PricedModel[] = [
   { id: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", inputPerMillion: 0.1, outputPerMillion: 0.5, cachedInputPerMillion: 0.01, cacheWritePerMillion: 0.125, cacheMinTokens: 1024, batchDiscount: 0.5, pricingSource: sources.openai, positioning: "Cost-sensitive, high-volume workloads.", qualityTier: "economy" },
 
   { id: "claude-opus-5-5", name: "Claude Opus 5.5", provider: "Anthropic", inputPerMillion: 4, outputPerMillion: 20, cachedInputPerMillion: 0.2, cacheWritePerMillion: 5, cacheMinTokens: 512, batchDiscount: 0.5, pricingSource: sources.anthropic, positioning: "Complex work requiring careful judgment.", qualityTier: "frontier" },
+  { id: "claude-fable-5-2", name: "Claude Fable 5.2", provider: "Anthropic", inputPerMillion: 8, outputPerMillion: 40, cachedInputPerMillion: 0.2, cacheWritePerMillion: 10, cacheMinTokens: 512, batchDiscount: 0.5, pricingSource: sources.anthropic, positioning: "Current high-end model for demanding reasoning and long-horizon agentic work.", qualityTier: "frontier" },
+  { id: "claude-opus-5-6", name: "Claude Opus 5.6", provider: "Anthropic", inputPerMillion: 4, outputPerMillion: 20, cachedInputPerMillion: 0.2, cacheWritePerMillion: 5, cacheMinTokens: 512, batchDiscount: 0.5, pricingSource: sources.anthropic, positioning: "Current model for long-running agentic coding and knowledge work.", qualityTier: "frontier" },
+  { id: "claude-sonnet-5-6", name: "Claude Sonnet 5.6", provider: "Anthropic", inputPerMillion: 2, outputPerMillion: 10, cachedInputPerMillion: 0.1, cacheWritePerMillion: 2.5, cacheMinTokens: 512, batchDiscount: 0.5, pricingSource: sources.anthropic, positioning: "Current speed and intelligence balance for everyday work.", qualityTier: "balanced" },
   { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", provider: "Anthropic", inputPerMillion: 2, outputPerMillion: 10, cachedInputPerMillion: 0.1, cacheWritePerMillion: 2.5, cacheMinTokens: 512, batchDiscount: 0.5, pricingSource: sources.anthropic, positioning: "Balanced model for everyday tasks and coding.", qualityTier: "balanced" },
   { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", inputPerMillion: 0.1, outputPerMillion: 0.5, cachedInputPerMillion: 0.01, cacheWritePerMillion: 0.125, cacheMinTokens: 512, batchDiscount: 0.5, pricingSource: sources.anthropic, positioning: "High-volume, latency-sensitive tasks; rates rise for prompts over 100k tokens.", qualityTier: "economy" },
 

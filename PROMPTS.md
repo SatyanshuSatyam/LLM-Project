@@ -34,7 +34,7 @@ The server builds the strict JSON Schema from the catalog and form option lists 
         "type": "object",
         "properties": {
           "provider": {"type":"string","enum":["OpenAI","Anthropic","Google","Mistral","DeepSeek","Groq"]},
-          "model": {"type":"string","enum":["GPT-6.3 Astra","GPT-6.2 Sol","GPT-6.1 Terra","GPT-6 Luna","Claude Opus 5.5","Claude Sonnet 5.5","Claude Haiku 5.5","Gemini 4 Carbon","Gemini 4 Neon","Gemini 4 Hydrogen","Mistral Large 4","Mistral Small 4","Mistral 5 Nano","DeepSeek V4 Pro","DeepSeek V4.1 Flash","GPT-OSS 120B","GPT-OSS 20B"]},
+          "model": {"type":"string","enum":["GPT-6.3 Astra","GPT-6.2 Sol","GPT-6.1 Terra","GPT-6 Luna","Claude Fable 5.2","Claude Opus 5.6","Claude Sonnet 5.6","Claude Opus 5.5","Claude Sonnet 5.5","Claude Haiku 5.5","Gemini 4 Carbon","Gemini 4 Neon","Gemini 4 Hydrogen","Mistral Large 4","Mistral Small 4","Mistral 5 Nano","DeepSeek V4 Pro","DeepSeek V4.1 Flash","GPT-OSS 120B","GPT-OSS 20B"]},
           "requestsPerMonth": {"type":"integer"},
           "inputTokens": {"type":"integer"},
           "outputTokens": {"type":"integer"},

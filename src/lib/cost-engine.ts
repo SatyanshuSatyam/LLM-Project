@@ -78,7 +78,7 @@ export function estimateMonthlyCost(lines: WorkloadLine[]): CostEstimate {
   if (validationErrors.length > 0) throw new Error(validationErrors.join(" "));
 
   const notes = [
-    "Price catalog is dated 2026-12-20; confirm official provider rates before making a budget or migration decision.",
+    "Price catalog was checked against official provider pages on 2026-12-29; confirm rates before making a budget or migration decision.",
     "DeepSeek standard and cache-hit rates use an estimated equal blend of official peak and off-peak rates.",
     "Savings are calculated in this order: choose a quality-fit model; assign non-overlapping request shares to batch, routing, then caching; apply Meterline's hypothetical 20% committed-capacity offer to the remaining cost.",
     "Batch and routing shares cannot overlap. Cache savings are calculated only on the remaining non-batch, non-routed requests.",

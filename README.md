@@ -1,16 +1,22 @@
-# Meterwise
+# Meterwise LLM Cost Optimizer
 
-Meterwise is an educational LLM API cost estimator for teams that want to understand their token spend and compare priced models. It calculates estimates with deterministic code and can optionally turn a plain-language description into editable workload fields.
+Meterwise helps engineering and platform teams estimate monthly LLM API spend by workload. It compares priced models and cost scenarios while showing assumptions, quality-fit limits, and possible savings; all arithmetic is deterministic code.
 
-## Status
+## Live site and current status
 
-This is an in-progress assignment project. The calculator, optional AI intake, cost scenarios, report links, and lead/email path are implemented. Shared limits and persistence require a dedicated configured Supabase project; email requires a Resend key and verified sender. Deployment, browser verification, screenshots/demo, and learner-authored assignment evidence remain incomplete. Do not use it as a production budget quote.
+- Production: [meterwise-cost-optimizer.vercel.app](https://meterwise-cost-optimizer.vercel.app/)
+- AI-assisted intake is configured in Vercel Production. The API key is a server-side secret; OpenAI API usage can be chargeable when account credits do not cover it. The latest local model-catalog refresh is not deployed yet.
+- The dedicated Supabase project and schema were set up. During local report-flow verification on 2026-12-29, Supabase rejected the current server key with HTTP 401, so saving a report fails closed until the key is corrected in local and Vercel Production settings.
+- Email delivery is not active yet because a Resend key and verified sender have not been configured. Public report links work independently of email delivery.
+- Still needed before final assignment submission: three real screenshots, a demo video, three real customer conversations, the learner's actual daily hours and reflections, a personal retrospective, and review of the required Git-history dates. Clearly labeled samples are not completed evidence.
 
 ## Screenshots and demo
 
-- Screenshot 1: pending capture from the running app.
-- Screenshot 2: pending capture of multi-workload comparison.
-- Screenshot 3: pending capture of reviewed AI intake (requires configured API key).
+The assignment requires three screenshots and a demo video. One deployed landing-page screenshot is captured; the remaining visual evidence still needs to be recorded:
+
+- Landing page from the deployed site: [landing-desktop.png](./docs/screenshots/landing-desktop.png).
+- Multi-workload comparison: pending real capture.
+- Reviewed AI intake: pending real capture and learner review.
 - Demo video: pending recording.
 
 ## Run locally
@@ -18,15 +24,15 @@ This is an in-progress assignment project. The calculator, optional AI intake, c
 Requirements: Node.js 24 and npm.
 
 ```powershell
-npm.cmd install
+npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the local URL printed by Next.js (usually `http://localhost:3000`). If port 3000 is occupied, use `npm.cmd run dev -- --port 3002`.
+Open the local URL printed by Next.js, usually `http://localhost:3000`. If port 3000 is occupied, run `npm.cmd run dev -- --port 3002`.
 
-`.env.local` is ignored by Git. Set `OPENAI_API_KEY` for intake, then configure a dedicated Supabase project by running `supabase/setup.sql` in its SQL Editor and adding `SUPABASE_URL` plus its server-only `SUPABASE_SECRET_KEY`. Set `RATE_LIMIT_HASH_SECRET` to a random value of at least 32 characters. For email, set `RESEND_API_KEY`, a verified `RESEND_FROM`, and the deployed `SITE_URL`. Never commit secrets or expose them with a `NEXT_PUBLIC_` prefix. Manual entry works without provider credentials.
+Copy `.env.example` to `.env.local` and fill in local values. `.env.local` is ignored by Git. `OPENAI_API_KEY` enables optional intake; manual entry works without it. Reports and shared AI limits need `SUPABASE_URL`, the server-only `SUPABASE_SECRET_KEY`, and a `RATE_LIMIT_HASH_SECRET` of at least 32 characters. Run [`supabase/setup.sql`](./supabase/setup.sql) in the dedicated Supabase SQL Editor. Email also needs `RESEND_API_KEY`, a verified `RESEND_FROM`, and `SITE_URL`. Never commit keys or expose server secrets with a `NEXT_PUBLIC_` prefix.
 
-## Checks
+## Automated checks
 
 ```powershell
 npm.cmd run lint
@@ -35,33 +41,27 @@ npm.cmd test
 npm.cmd run build
 ```
 
+The 16 unit tests, lint, TypeScript check, and production build passed locally on 2026-12-29. The local model-catalog refresh still needs a deployment after the remaining checks and credential repair.
+
 ## Deploy
 
-1. Push the reviewed code to the GitHub `main` branch.
-2. Import that repository into Vercel and select the Next.js framework preset.
-3. Create a separate production Supabase project, run `supabase/setup.sql`, and add the production environment variables listed above in Vercel's project settings.
-4. Add a Resend API key and verified sender if report email is enabled. Set `SITE_URL` to the final HTTPS URL.
-5. Deploy, then verify the calculator, AI fallback, report save/read, email delivery, mobile layout, and metadata preview before sharing the URL.
-
-The deployment URL is intentionally blank until a real deployment is live and checked. No real screenshot or demo recording is included yet.
+The repository is connected to the Vercel project and GitHub `main`. Production environment variables are managed in Vercel; a new deployment is needed after changing them. See [`docs/DEPLOYMENT_SETUP.md`](./docs/DEPLOYMENT_SETUP.md) for project-specific setup and verification details.
 
 ## Decisions
 
-1. **Next.js + TypeScript:** one app can provide interactive UI and a server-only AI route; the trade-off is framework learning overhead.
-2. **Deterministic arithmetic:** price math is ordinary tested code, not an LLM answer; this is easier to reproduce and audit.
-3. **AI intake is optional:** it helps users who do not know form fields, while manual input works when AI is unavailable.
-4. **Review inferred values:** uncertain AI estimates are labeled and must be confirmed before calculation.
-5. **Dated public list prices:** the catalog uses sourced API rates and explicit assumptions; it is not a provider quote and must be rechecked before real budgeting.
+1. **Next.js + TypeScript:** one app provides the interactive form and server-only API routes; the trade-off is extra framework learning overhead.
+2. **Deterministic cost math:** ordinary code makes the same assumptions reproduce the same estimate; an LLM is kept out of arithmetic and final recommendations.
+3. **Optional AI intake:** plain language can help create a draft, while manual entry stays available when AI is off, unavailable, or out of quota.
+4. **Review inferred values:** AI estimates are labeled and reviewed before calculation, trading a little speed for clearer assumptions.
+5. **Dated published prices and explicit scenarios:** sources and assumptions make comparisons auditable, but estimates may differ from invoices and should be checked before a real migration.
 
-## Links
+## Project documents
 
-- Deployed site: pending deployment.
-- Assignment explanation: [docs/ASSIGNMENT_GUIDE.md](./docs/ASSIGNMENT_GUIDE.md)
-- Current build state: [HANDOFF.md](./HANDOFF.md)
-- Test inventory: [TESTS.md](./TESTS.md)
-- Production setup walkthrough: [docs/DEPLOYMENT_SETUP.md](./docs/DEPLOYMENT_SETUP.md)
-
-## Supabase report setup
-
-Public report links and shared AI limits use a dedicated Supabase project; do not reuse an unrelated project. Run [supabase/setup.sql](./supabase/setup.sql) in its SQL Editor and configure the server-only environment variables. Without Supabase settings, local calculator use remains available, while report saving and AI intake fail closed. Email additionally requires a Resend key and verified sender domain. No production project credentials are committed.
-
+- [Architecture](./ARCHITECTURE.md)
+- [Pricing sources](./PRICING_SOURCES.md)
+- [Model tiers](./MODEL_TIERS.md)
+- [Prompt and schema](./PROMPTS.md)
+- [Test inventory](./TESTS.md)
+- [Assignment guide](./docs/ASSIGNMENT_GUIDE.md)
+- [Handoff](./HANDOFF.md)
+- [Production setup](./docs/DEPLOYMENT_SETUP.md)

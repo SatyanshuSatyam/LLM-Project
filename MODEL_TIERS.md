@@ -1,6 +1,6 @@
 # Model tiers and task fit
 
-Checked 2026-12-18. This is a transparent starting policy for the estimator, not a universal quality leaderboard. A model's tier reflects first-party model positioning and public benchmark evidence where available. It must be validated on the user's actual prompts before production routing.
+Checked 2026-12-29. This is a transparent starting policy for the estimator, not a universal quality leaderboard. A model's tier reflects first-party model positioning and public benchmark evidence where available. It must be validated on the user's actual prompts before production routing.
 
 ## Tiers shown to users
 
@@ -28,7 +28,7 @@ This task table is product policy and engineering judgment, not a benchmark resu
 | Provider | Frontier example | Balanced example | Economy example | First-party basis |
 | --- | --- | --- | --- | --- |
 | OpenAI | GPT-6.3 Astra | GPT-6.2 Sol | GPT-6 Luna | [Model selection guide](https://developers.openai.com/api/docs/models) describes Astra for hardest projects, Sol for intelligence/cost balance, and Luna for cost-sensitive/high-volume work. |
-| Anthropic | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 | [Model and pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) positions Opus for long-running agentic work, Sonnet for speed/intelligence balance, and Haiku for high-volume latency-sensitive tasks. |
+| Anthropic | Claude Fable 5.2; Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 | [Current model and pricing docs](https://platform.claude.com/docs/en/about-claude/pricing) position Fable for demanding reasoning, Opus for long-running agentic coding, Sonnet for speed/intelligence balance, and Haiku for high-volume latency-sensitive tasks. Older Opus 5.5 and Sonnet 5.5 remain in the catalog for compatibility. |
 | Google | Gemini 4 Carbon | Gemini 4 Neon | Gemini 4 Hydrogen | [Gemini API pricing/model descriptions](https://ai.google.dev/gemini-api/docs/pricing) describes Carbon for complex reasoning, Neon for frontier-level intelligence across complex work, and Hydrogen for speed and everyday coding/agents. |
 | Mistral | Mistral Large 4 | Mistral Small 4 | Mistral 5 Nano | [Model catalog and prices](https://docs.mistral.ai/inference/pricing) and [Mistral 5 Nano release notes](https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview) support these placements. Nano is in public preview and positioned for high-volume, cost-sensitive reasoning; its preview status is disclosed in the product. |
 | DeepSeek | V4 Pro | V4.1 Flash | V4.1 Flash | [Official pricing/model table](https://api-docs.deepseek.com/quick_start/pricing/) publishes two API model families. The catalog does not claim three tiers where only two priced families are present. |

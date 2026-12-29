@@ -1,6 +1,6 @@
 # Pricing sources
 
-All values below are USD per million tokens for paid API usage. Prices and model availability were rechecked against official pages on 2026-12-20. This is a point-in-time estimate, not a quote. Check each source again before presenting a real budget.
+All values below are USD per million tokens for paid API usage. Prices and model availability were rechecked against official pages on 2026-12-29. This is a point-in-time estimate, not a quote. Check each source again before presenting a real budget.
 
 ## Catalog and calculation choices
 
@@ -11,7 +11,7 @@ All values below are USD per million tokens for paid API usage. Prices and model
 - Cache estimates use the user's requests-per-cache-write input, repeated-prefix share, and sourced miss/write/read rates. They assume every eligible repeat hits and stays cached; actual cache hit rates and expiration can make savings lower. Gemini 4 pricing leaves the last 2,050 prompt tokens at the standard input rate for every request. Cache is applied only to requests outside the user-declared batch and routing cohorts.
 - Routing estimates use the user's simple-request share and the least-expensive lower-priced economy model for the same token mix. This is a scenario, not quality evidence; evaluate the model on representative tasks first.
 - The assignment's 20% Meterline committed-capacity offer is shown as a hypothetical reduction applied last to remaining estimated cost. It is not a published provider rate.
-- This catalog shows publicly priced models selected for this MVP. Mistral 5 Nano is in public preview, so its availability and terms can change. Provider catalogs may include additional models or contract-only rates.
+- Anthropic's current model lineup includes Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5. Older Opus 5.5 and Sonnet 5.5 remain in the calculator to preserve existing workload selections and compare still-listed API models. Provider catalogs may include additional models or contract-only rates.
 - The results page compares each workload across every model in this catalog, holding that workload's input/output token counts constant. The user's selected model remains the baseline; alternative rows show the estimated monthly delta and official price link.
 
 ## Catalog rates
@@ -23,6 +23,9 @@ All values below are USD per million tokens for paid API usage. Prices and model
 | OpenAI `gpt-6.1-terra` | $1.00 | $5.00 | Read $0.05; 30-minute write $1.25 |
 | OpenAI `gpt-6-luna` | $0.10 | $0.50 | Read $0.01; 30-minute write $0.125 |
 | Anthropic `claude-opus-5-5` | $4.00 | $20.00 | 5m write $5.00; read $0.20; batch 50% |
+| Anthropic `claude-fable-5-2` | $8.00 | $40.00 | 5m write $10.00; read $0.20; batch 50% |
+| Anthropic `claude-opus-5-6` | $4.00 | $20.00 | 5m write $5.00; read $0.20; batch 50% |
+| Anthropic `claude-sonnet-5-6` | $2.00 | $10.00 | 5m write $2.50; read $0.10; batch 50% |
 | Anthropic `claude-sonnet-5-5` | $2.00 | $10.00 | 5m write $2.50; read $0.10; batch 50% |
 | Anthropic `claude-haiku-5-5` | $0.10 | $0.50 | First input tier (up to 100k); 5m write $0.125; read $0.01; batch 50% |
 | Google `gemini-4-carbon` | $4.00 | $20.00 | Implicit cache read $0.20; first miss at input rate; batch 50% |
@@ -49,10 +52,10 @@ All values below are USD per million tokens for paid API usage. Prices and model
 
 ## Model positioning and evidence limits
 
-The user-selected quality control is a preference, not a claim that models are interchangeable. Provider descriptions are used only as starting points for model positioning. For example, OpenAI calls Astra its flagship for hardest work, Sol its everyday balance, and Luna cost-sensitive; Gemini describes Carbon for complex reasoning and Hydrogen for everyday coding/agents; Anthropic positions Opus for complex judgment, Sonnet for everyday work, and Haiku for high-volume tasks. These provider-written descriptions are not independent evidence that a model will meet a particular workload's quality bar.
+The user-selected quality control is a preference, not a claim that models are interchangeable. Provider descriptions are used only as starting points for model positioning. For example, OpenAI calls Astra its flagship for hardest work, Sol its everyday balance, and Luna cost-sensitive; Gemini describes Carbon for complex reasoning and Hydrogen for everyday coding/agents; Anthropic positions Fable 5.2 for demanding reasoning, Opus 5.6 for long-running agentic coding, Sonnet 5.6 for speed/intelligence balance, and Haiku 5.5 for high-volume tasks. These provider-written descriptions are not independent evidence that a model will meet a particular workload's quality bar.
 
 Use a workload-specific evaluation before routing production traffic. Official benchmark results are task-specific and often provider-run. Relevant examples include [OpenAI's model selection guidance](https://developers.openai.com/api/docs/models), [OpenAI's GPT-6.3 Astra announcement](https://openai.com/index/introducing-gpt-6-3-astra/), [Anthropic's Sonnet 5.5 announcement](https://www.anthropic.com/claude-sonnet-5-5), and [Mistral Large 4 announcement](https://mistral.ai/news/mistral-large-4/). Do not turn a single benchmark into a universal quality ranking.
 
 ## Upcoming changes
 
-Google lists time-limited Gemini 4 batch/cache prices that change on 2027-01-01, and a cache-write/TTL change beginning 2027-01-12. This catalog was checked for 2026-12-20; refresh rates on or after those dates. Mistral 5 Nano and Flash became available in public preview on 2026-12-17; preview status can change.
+Google's official docs announce Gemini 4 cache-write pricing and TTL changes beginning 2027-01-12. Recheck the calculator's cache assumptions on that date. This catalog was checked on 2026-12-29.

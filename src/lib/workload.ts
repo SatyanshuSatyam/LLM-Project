@@ -29,7 +29,7 @@ export const maxWorkloads = 20;
 
 export const modelOptions: Record<Provider, string[]> = {
   OpenAI: ["GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"],
-  Anthropic: ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"],
+  Anthropic: ["Claude Fable 5.2", "Claude Opus 5.6", "Claude Sonnet 5.6", "Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"],
   Google: ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini 4 Hydrogen"],
   Mistral: ["Mistral Large 4", "Mistral Small 4", "Mistral 5 Nano"],
   DeepSeek: ["DeepSeek V4 Pro", "DeepSeek V4.1 Flash"],
