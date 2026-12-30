@@ -43,6 +43,8 @@ npm.cmd run build
 
 The 16 unit tests, lint, TypeScript check, and production build passed locally on 2026-12-29. The local model-catalog refresh still needs a deployment after the remaining checks and credential repair.
 
+GitHub Actions runs those quality checks for every branch push and for pull requests into `main`. A separate production health check runs every 15 minutes against the homepage and calculator pages. Open the **Production health check** workflow in GitHub Actions to see the run summary or download its timestamped log artifact (kept for 30 days). Manual runs are available with **Run workflow**. CI only blocks merges after a repository administrator marks `CI / quality` as a required check in the `main` branch ruleset.
+
 ## Deploy
 
 The repository is connected to the Vercel project and GitHub `main`. Production environment variables are managed in Vercel; a new deployment is needed after changing them. See [`docs/DEPLOYMENT_SETUP.md`](./docs/DEPLOYMENT_SETUP.md) for project-specific setup and verification details.
